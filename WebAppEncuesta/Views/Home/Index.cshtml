@@ -1,0 +1,21 @@
+﻿@using WebAppEncuesta.Models;
+@model IEnumerable<WebAppEncuesta.Models.Voto>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Encuesta dia del Programador</h1>
+    <h4 class="text-success">Resultados de la votación: </h4>
+    @{
+        List<Opcion> opciones = ViewBag.Opciones;
+        foreach (var resultado in opciones)
+        {
+            var total = Model.Count(e => e.OpcionId == resultado.Id);  
+           <p>@resultado.Descripcion --> @total votos</p>
+        }
+    }
+   
+    <a asp-action="Voto" class="btn btn-primary">Votar</a>
+    <a asp-action="Detalles" class="btn btn-warning">Ver Detalles</a>
+</div>
